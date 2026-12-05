@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Интеллектуальная собственность</title>
+    <script type="module" crossorigin src="./assets/index-Ca_gbs3R.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CmCQsJPX.css">
+  </head>
+  <body>
+    <main class="app">
+      <div id="game" aria-hidden="true"></div>
+      <section id="loading" class="screen loading" aria-labelledby="loading-title">
+        <div class="panel loading-panel">
+          <h1 id="loading-title">Интеллектуальная собственность</h1>
+          <p id="loading-status" role="status">Запускаем игру…</p>
+          <progress id="loading-progress" aria-label="Загрузка игровых ресурсов" max="1"></progress>
+          <p id="loading-error" role="alert" hidden></p>
+          <button id="reload" class="action" type="button" hidden>Перезагрузить страницу</button>
+        </div>
+      </section>
+      <section id="menu" class="screen menu" aria-labelledby="menu-title" hidden>
+        <header class="menu-heading panel">
+          <h1 id="menu-title">Интеллектуальная собственность</h1>
+          <p>Образовательный игровой комплекс</p>
+        </header>
+        <div class="game-cards">
+          <article class="game-card court" aria-labelledby="court-title">
+            <div id="court-art" class="card-art"></div>
+            <h2 id="court-title">Авторское правосудие</h2>
+            <p>Тема 2. Основы правового регулирования авторского и смежных прав</p>
+            <div class="game-card-actions">
+              <button id="open-court" class="action" type="button" aria-describedby="court-title" aria-haspopup="dialog">Выбрать режим</button>
+              <button id="open-court-lesson" class="secondary" type="button">Урок суда</button>
+            </div>
+          </article>
+          <article class="game-card patent" aria-labelledby="patent-title">
+            <div id="patent-art" class="card-art"></div>
+            <h2 id="patent-title">Патентный инспектор</h2>
+            <p>Тема 3. Основы правового регулирования промышленной собственности</p>
+            <div class="game-card-actions">
+              <button id="open-patent" class="action" type="button" aria-describedby="patent-title" aria-haspopup="dialog">Выбрать режим</button>
+              <button id="open-patent-lesson" class="secondary" type="button">Урок ведомства</button>
+            </div>
+          </article>
+        </div>
+        <div class="menu-tools">
+          <button id="open-menu-encyclopedia" class="secondary" type="button" aria-haspopup="dialog">Справочник</button>
+          <button id="open-history" class="secondary" type="button" aria-haspopup="dialog">История и рекорды</button>
+          <button id="open-menu-settings" class="secondary" type="button" aria-haspopup="dialog">Настройки</button>
+        </div>
+      </section>
+      <section id="play" class="screen play" aria-labelledby="play-title" hidden>
+        <header class="panel play-panel">
+          <div>
+            <p id="play-mode" class="mode-label"></p>
+            <h1 id="play-title" tabindex="-1"></h1>
+          </div>
+          <div class="play-navigation">
+            <button id="open-play-encyclopedia" class="secondary tool-icon" type="button" aria-haspopup="dialog" hidden><span>Справочник</span></button>
+            <button id="open-play-settings" class="secondary tool-icon" type="button" aria-haspopup="dialog">
+              <span class="play-pause-label">Пауза</span><span class="play-settings-label">Настройки</span>
+            </button>
+            <button id="back-to-menu" class="secondary" type="button"><span>В главное меню</span></button>
+          </div>
+          <div id="court-hud" class="play-hud" aria-label="Ход судебной партии" role="group" hidden>
+            <span id="court-progress"></span>
+            <span id="court-points"></span>
+            <span id="court-errors"></span>
+          </div>
+          <div id="patent-hud" class="play-hud" aria-label="Ход патентной партии" role="group" hidden>
+            <span id="patent-day"></span>
+            <span id="patent-processed"></span>
+            <span id="patent-points"></span>
+            <span id="patent-errors"></span>
+            <span id="patent-accuracy"></span>
+          </div>
+          <p id="play-storage-notice" class="storage-notice" role="status" hidden></p>
+        </header>
+        <section id="court-lesson" class="court-case" aria-labelledby="court-lesson-title" hidden>
+          <div class="case-file panel play-scroll">
+            <h2 id="court-lesson-title" tabindex="-1">Учебное дело</h2>
+            <div class="lesson-instructions" role="status">
+              <p id="court-lesson-progress" class="lesson-progress"></p>
+              <p id="court-lesson-instruction"></p>
+            </div>
+            <p>Учебные действия идут вне зачёта.</p>
+          </div>
+          <div class="case-decision panel play-decision">
+            <div id="court-lesson-actions" class="play-scroll">
+              <button id="court-lesson-document" class="evidence-button" type="button" aria-haspopup="dialog">
+                <img alt="">Открыть учебный документ
+              </button>
+              <form id="court-lesson-decision" hidden>
+                <fieldset>
+                  <legend id="court-lesson-question" tabindex="-1">Какое действие выберете?</legend>
+                  <div class="answer-options">
+                    <label class="decision-option"><input type="radio" name="lesson-decision" required>Прочитать документ</label>
+                    <label class="decision-option"><input type="radio" name="lesson-decision" required>Отложить документ</label>
+                  </div>
+                </fieldset>
+              </form>
+              <div id="court-lesson-feedback" class="case-feedback" hidden>
+                <h3 tabindex="-1">Выбор зафиксирован</h3>
+                <p>В партии после подтверждения появятся вердикт и пояснение.</p>
+              </div>
+              <div id="court-lesson-ordering" hidden>
+                <p id="court-lesson-target" tabindex="-1">Первым — «Прочитать документ».</p>
+                <ol id="court-lesson-cards" class="ordering-cards" role="list" aria-label="Порядок действий" aria-describedby="court-lesson-target"></ol>
+                <p id="court-lesson-order-status" class="visually-hidden" role="status"></p>
+              </div>
+            </div>
+            <div class="play-actions lesson-footer">
+              <button id="court-lesson-skip" class="secondary" type="button">Пропустить урок</button>
+              <button id="court-lesson-confirm" class="action" type="submit" form="court-lesson-decision" disabled hidden>Подтвердить выбор</button>
+              <button id="court-lesson-next" class="action" type="button" hidden>Далее</button>
+              <button id="court-lesson-finish" class="action" type="button" disabled hidden>Завершить урок</button>
+            </div>
+          </div>
+        </section>
+        <div id="court-case" class="court-case" hidden>
+          <section id="case-file" class="case-file panel play-scroll" aria-labelledby="case-title" tabindex="0">
+            <div class="case-file-heading">
+              <h2 id="case-title" tabindex="-1"></h2>
+            </div>
+            <p id="case-description"></p>
+            <div id="case-evidence" hidden>
+              <h3>Доказательства</h3>
+              <ul id="case-documents" class="case-documents"></ul>
+            </div>
+          </section>
+          <section class="case-decision panel play-decision" aria-label="Судебное решение">
+            <div id="court-impact" class="answer-motion" aria-hidden="true" hidden>
+              <div class="gavel-props"><span class="gavel-base"></span><span class="gavel-hammer"></span></div>
+            </div>
+            <div class="play-scroll">
+              <form id="decision-form">
+                <fieldset id="decision-options">
+                  <legend id="case-question"></legend>
+                  <div id="answer-options" class="answer-options"></div>
+                  <div id="case-ordering" hidden>
+                    <p id="ordering-instructions">Перетащите карточку за ручку или используйте кнопки ↑ и ↓. На кнопках также работают клавиши со стрелками.</p>
+                    <ol id="ordering-cards" class="ordering-cards" role="list" aria-label="Порядок действий" aria-describedby="ordering-instructions"></ol>
+                    <p id="ordering-status" class="visually-hidden" role="status"></p>
+                  </div>
+                </fieldset>
+              </form>
+              <button id="open-case-hint" class="secondary hint-button" type="button" aria-controls="case-hint" hidden>Открыть подсказку</button>
+              <p id="case-hint" class="case-hint" tabindex="-1" hidden></p>
+              <section id="case-feedback" class="case-feedback" aria-labelledby="case-verdict" hidden>
+                <h3 id="case-verdict" tabindex="-1"></h3>
+                <p id="case-correct-answer" hidden></p>
+                <ol id="case-correct-order" aria-label="Верный порядок" hidden></ol>
+                <p id="case-explanation"></p>
+              </section>
+            </div>
+            <div class="play-actions">
+              <button id="confirm-decision" class="action" type="submit" form="decision-form" disabled>Подтвердить решение</button>
+              <button id="next-case" class="action" type="button" hidden>Далее</button>
+            </div>
+          </section>
+        </div>
+        <div id="patent-classification" class="patent-classification" hidden>
+          <section id="application-card" class="panel application-card play-scroll" aria-labelledby="application-title" tabindex="0">
+            <button id="application-grip" class="application-grip" type="button"
+                aria-label="Перетащить заявку или перейти к выбору папки">
+              <span aria-hidden="true">⠿</span> Карточка заявки
+            </button>
+            <p id="application-kind" class="application-kind" hidden></p>
+            <h2 id="application-title" tabindex="-1"></h2>
+            <p id="application-description"></p>
+            <div role="status">
+              <p id="patent-lesson-progress" class="lesson-progress" hidden></p>
+              <p id="application-instructions">Перетащите карточку за верхнюю полоску или выберите папку.</p>
+            </div>
+            <img id="application-illustration" class="application-illustration" alt="" hidden>
+          </section>
+          <section id="patent-decision" class="panel patent-folders play-decision" aria-label="Классификация заявки">
+            <div id="patent-impact" class="answer-motion" aria-hidden="true" hidden>
+              <div class="stamp-prop"></div>
+            </div>
+            <div class="play-scroll">
+              <form id="classification-form" aria-labelledby="application-question">
+                <fieldset id="classification-options" aria-describedby="application-instructions">
+                  <legend id="application-question"></legend>
+                  <div id="application-folders" class="folder-options"></div>
+                  <div id="registry-record" class="registry-record" hidden>
+                    <label for="registry-choice">Значение для записи</label>
+                    <select id="registry-choice" name="registry-value" required disabled></select>
+                    <p id="registry-selected" aria-hidden="true" hidden></p>
+                  </div>
+                </fieldset>
+              </form>
+              <button id="open-application-hint" class="secondary hint-button" type="button" aria-controls="application-hint" hidden>Открыть подсказку</button>
+              <p id="application-hint" class="case-hint" tabindex="-1" hidden></p>
+              <section id="classification-feedback" class="case-feedback" aria-labelledby="classification-verdict" hidden>
+                <div class="patent-verdict-row">
+                  <h3 id="classification-verdict" tabindex="-1"></h3>
+                  <p id="examination-stamp" class="examination-stamp" hidden>
+                    <span class="stamp-caption">Оттиск</span>
+                    <strong></strong>
+                  </p>
+                </div>
+                <p id="classification-answer" hidden></p>
+                <p id="classification-explanation"></p>
+              </section>
+            </div>
+            <div class="play-actions lesson-footer">
+              <button id="patent-lesson-skip" class="secondary" type="button" hidden>Пропустить урок</button>
+              <button id="confirm-classification" class="action" type="submit" form="classification-form" disabled>Подтвердить папку</button>
+              <button id="next-application" class="action" type="button" hidden>Далее</button>
+            </div>
+          </section>
+        </div>
+        <section id="classification-complete" class="panel day-summary" aria-labelledby="classification-complete-title" hidden>
+          <h2 id="classification-complete-title" tabindex="-1"></h2>
+          <ol id="patent-calendar" class="patent-calendar" role="list" aria-label="Календарь рабочих дней">
+            <li><span>День 1</span><strong>Классификация</strong><span class="calendar-status"></span></li>
+            <li><span>День 2</span><strong>Экспертиза</strong><span class="calendar-status"></span></li>
+            <li><span>День 3</span><strong>Реестр</strong><span class="calendar-status"></span></li>
+          </ol>
+          <dl id="day-statistics" class="result-metrics" aria-label="Статистика дня"></dl>
+          <button id="start-next-day" class="action" type="button" hidden></button>
+        </section>
+        <section id="session-results" class="panel session-results" aria-labelledby="session-results-title" tabindex="0" hidden>
+          <h2 id="session-results-title" tabindex="-1"></h2>
+          <p id="session-results-status"></p>
+          <p id="session-rank" class="session-rank"></p>
+          <div id="result-mentor"></div>
+          <dl id="session-metrics" class="result-metrics" aria-label="Статистика партии"></dl>
+          <table class="results-topics">
+            <caption>Результаты по темам</caption>
+            <thead><tr><th scope="col">Тема</th><th scope="col">Результат</th></tr></thead>
+            <tbody id="session-topics"></tbody>
+          </table>
+          <section class="session-review" aria-labelledby="session-review-title">
+            <h3 id="session-review-title">Разбор ошибок</h3>
+            <p id="session-review-empty">Все подтверждённые ответы верны.</p>
+            <div id="session-review"></div>
+          </section>
+        </section>
+        <div id="application-drag-preview" class="application-drag-preview" aria-hidden="true" hidden></div>
+      </section>
+      <template id="mentor-template">
+        <div id="mentor-note" class="mentor-note" role="group" aria-labelledby="mentor-speaker">
+          <div class="mentor-body">
+            <img class="mentor-portrait" alt="" width="64" height="64" loading="lazy" decoding="async">
+            <div class="mentor-copy">
+              <strong id="mentor-speaker" class="mentor-speaker"></strong>
+              <p class="mentor-line"></p>
+            </div>
+            <button class="mentor-dismiss" type="button" aria-label="Скрыть реплику наставника"><span aria-hidden="true">×</span></button>
+          </div>
+        </div>
+      </template>
+      <dialog id="settings-dialog" class="panel settings-dialog" aria-labelledby="settings-title">
+        <header class="settings-header">
+          <div>
+            <h1 id="settings-title">Настройки</h1>
+            <p id="settings-paused" hidden>Отсчёт активного времени остановлен.</p>
+          </div>
+          <form method="dialog">
+            <button id="close-settings" class="secondary tool-icon close-icon" type="submit" aria-label="Закрыть настройки" autofocus></button>
+            <button id="resume-settings" class="action" type="submit" hidden>Продолжить</button>
+          </form>
+        </header>
+        <div id="settings-body" class="settings-body">
+          <fieldset class="settings-group">
+            <legend>Звук</legend>
+            <div class="settings-volume">
+              <label for="music-volume">Громкость музыки</label><span id="music-level" aria-hidden="true"></span>
+              <input id="music-volume" type="range" min="0" max="100" step="5">
+              <button id="preview-music" class="secondary" type="button" aria-label="Проверить громкость музыки">Проверить</button>
+            </div>
+            <div class="settings-volume">
+              <label for="effects-volume">Громкость эффектов</label><span id="effects-level" aria-hidden="true"></span>
+              <input id="effects-volume" type="range" min="0" max="100" step="5">
+              <button id="preview-effects" class="secondary" type="button" aria-label="Проверить громкость эффектов">Проверить</button>
+            </div>
+            <label class="settings-toggle"><input id="audio-muted" type="checkbox">Без звука</label>
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend>Экран</legend>
+            <label class="settings-toggle"><input id="animations-enabled" type="checkbox">Анимации</label>
+            <label class="settings-toggle"><input id="particles-enabled" type="checkbox">Частицы</label>
+            <div class="settings-text">
+              <label for="text-size">Размер текста</label>
+              <select id="text-size"><option value="normal">Обычный</option><option value="large">Крупный</option></select>
+            </div>
+            <p id="settings-reduced-motion" hidden>В системе включено уменьшение движения.</p>
+            <button id="toggle-fullscreen" class="secondary" type="button" hidden>На весь экран</button>
+          </fieldset>
+          <div class="settings-actions">
+            <button id="reset-settings" class="secondary" type="button">Вернуть настройки по умолчанию</button>
+            <p id="settings-feedback" role="status"></p>
+            <p id="settings-storage-notice" class="storage-notice" role="status" hidden>Настройки действуют в этой вкладке. Браузер не сохранил их.</p>
+          </div>
+        </div>
+      </dialog>
+      <dialog id="history-dialog" class="panel history-dialog" aria-labelledby="history-title">
+        <header class="settings-header">
+          <h1 id="history-title">История и рекорды</h1>
+          <form method="dialog"><button class="secondary" autofocus>Закрыть историю</button></form>
+        </header>
+        <div class="history-body" tabindex="0" role="region" aria-label="Результаты партий">
+          <p id="history-notice" role="status" class="storage-notice" hidden></p>
+          <section aria-labelledby="records-title">
+            <h2 id="records-title">Рекорды испытаний</h2>
+            <p>Учитываются испытания, пройденные до конца без исчерпания лимита ошибок.</p>
+            <div id="records-by-game"></div>
+          </section>
+          <section aria-labelledby="recent-title">
+            <h2 id="recent-title">История партий</h2>
+            <p id="history-empty">Здесь появятся результаты партий.</p>
+            <ol id="history-entries"></ol>
+          </section>
+        </div>
+        <footer><button id="reset-game-data" class="secondary" type="button" aria-haspopup="dialog">Удалить игровой прогресс…</button></footer>
+      </dialog>
+      <dialog id="reset-game-dialog" class="panel confirmation-dialog" aria-labelledby="reset-game-title" aria-describedby="reset-game-description">
+        <h1 id="reset-game-title">Удалить игровой прогресс?</h1>
+        <p id="reset-game-description">Сохранённые партии, история, рекорды и отметки об уроках будут удалены. Настройки звука и интерфейса сохранятся.</p>
+        <form method="dialog" class="modes">
+          <button class="secondary" value="cancel" autofocus>Отмена</button>
+          <button class="action" value="reset">Удалить прогресс</button>
+        </form>
+      </dialog>
+      <dialog id="leave-game-dialog" class="panel confirmation-dialog" aria-labelledby="leave-game-title" aria-describedby="leave-game-description">
+        <h1 id="leave-game-title">Выйти в главное меню?</h1>
+        <p id="leave-game-description">Продолжить партию можно будет из главного меню.</p>
+        <form method="dialog" class="modes">
+          <button class="secondary" value="cancel" autofocus>Остаться</button>
+          <button class="action" value="leave">Выйти в меню</button>
+        </form>
+      </dialog>
+      <dialog id="encyclopedia-dialog" class="panel encyclopedia" aria-labelledby="encyclopedia-title">
+        <header class="encyclopedia-header">
+          <h1 id="encyclopedia-title">Справочник</h1>
+          <form method="dialog">
+            <button class="secondary tool-icon close-icon" type="submit" aria-label="Закрыть справочник" autofocus></button>
+          </form>
+        </header>
+        <div class="encyclopedia-book">
+          <div class="encyclopedia-index">
+            <label class="visually-hidden" for="encyclopedia-section">Раздел</label>
+            <select id="encyclopedia-section">
+              <option value="copyright">Авторские и смежные права</option>
+              <option value="patent">Промышленная собственность</option>
+            </select>
+            <label class="visually-hidden" for="encyclopedia-search">Поиск по разделу</label>
+            <input id="encyclopedia-search" type="search" placeholder="Поиск по разделу" autocomplete="off">
+            <nav class="encyclopedia-toc" aria-label="Оглавление" tabindex="0">
+              <ul id="encyclopedia-articles" role="list"></ul>
+              <p id="encyclopedia-status" role="status"></p>
+            </nav>
+          </div>
+          <article class="encyclopedia-page" aria-labelledby="encyclopedia-article-title" tabindex="0">
+            <h2 id="encyclopedia-article-title" tabindex="-1"></h2>
+            <div id="encyclopedia-article-body"></div>
+          </article>
+        </div>
+        <p class="encyclopedia-note">По учебным конспектам. Юридические консультации не предоставляются.</p>
+      </dialog>
+      <dialog id="evidence-dialog" class="panel evidence-dialog" aria-labelledby="evidence-title">
+        <div id="evidence-reading" class="evidence-reading" role="region" aria-labelledby="evidence-title" tabindex="0">
+          <h1 id="evidence-title"></h1>
+          <p id="evidence-text"></p>
+        </div>
+        <form method="dialog">
+          <button class="secondary" type="submit" autofocus>Закрыть документ</button>
+        </form>
+      </dialog>
+      <dialog id="rotate-dialog" class="rotation-dialog" aria-labelledby="rotate-title" aria-describedby="rotate-description">
+        <div class="panel rotation-panel">
+          <img id="rotate-icon" alt="" width="64" height="64">
+          <h1 id="rotate-title" tabindex="-1" autofocus>Поверните телефон</h1>
+          <p id="rotate-description">Расположите экран горизонтально, чтобы продолжить.</p>
+        </div>
+      </dialog>
+      <dialog id="mode-dialog" class="panel" aria-labelledby="mode-title">
+        <h1 id="mode-title">Выберите режим</h1>
+        <p id="mode-game" class="mode-label"></p>
+        <form method="dialog" class="modes">
+          <button id="continue-session" class="mode-option" value="resume" hidden>Продолжить партию</button>
+          <p id="mode-storage-notice" class="storage-notice" role="status" hidden></p>
+          <button class="mode-option" value="learning" aria-labelledby="learning-label" aria-describedby="learning-details" autofocus>
+            <strong id="learning-label">Обучение</strong>
+            <span id="learning-details">Справочник и подсказки доступны. Ошибки и время не ограничены.</span>
+          </button>
+          <button class="mode-option" value="challenge" aria-labelledby="challenge-label" aria-describedby="challenge-details">
+            <strong id="challenge-label">Испытание</strong>
+            <span id="challenge-details">Три ошибки завершают партию. Время учитывается. Справочник и подсказки недоступны.</span>
+          </button>
+          <button class="secondary" value="cancel">Назад</button>
+        </form>
+      </dialog>
+      <dialog id="replace-session-dialog" class="panel" aria-labelledby="replace-session-title" aria-describedby="replace-session-description">
+        <h1 id="replace-session-title">Начать новую партию?</h1>
+        <p id="replace-session-description">Новая партия заменит сохранение выбранной игры.</p>
+        <form method="dialog" class="modes">
+          <button class="secondary" value="cancel" autofocus>Оставить сохранение</button>
+          <button class="mode-option" value="replace">Начать новую партию</button>
+        </form>
+      </dialog>
+      <noscript>Для запуска игры включите JavaScript.</noscript>
+    </main>
+  </body>
+</html>
